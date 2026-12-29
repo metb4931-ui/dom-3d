@@ -37,6 +37,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
 
 
+
 const T=THREE,S=new T.Scene,C=new T.PerspectiveCamera(70,1,.025,45),R=new T.WebGLRenderer({antialias:true}),V=R.domElement
 document.body.append(V)
 function resize(){C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?86:68;C.updateProjectionMatrix();R.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(2100000/innerWidth/innerHeight)));R.setSize(innerWidth,innerHeight)}resize();onresize=resize
@@ -113,8 +114,10 @@ pic(5.39,2.39,6.1,.71,.33,pi)
 for(let [x,z,angle] of [[4.53,3.86,0],[4.38,2.81,0],[6.91,3.14,pi/2]]){
 B(x,1.04,z,.93,2.08,.048,white,null,angle);B(x,1.36,z,.78,1.23,.057,'#d3d9c8',null,angle);B(x,.37,z,.78,.54,.057,'#ece6d9',null,angle);block(x,z,angle?.06:.93,angle?.93:.06);B(x+.34*Math.cos(angle),1.04,z-.34*Math.sin(angle),.034,.16,.11,black,null,angle)}
 // Living
+let paper=texture('#fff8e3',(a,d,f)=>{for(let i=-1;i<5;i++)for(let j=-1;j<4;j++){let x=i*128,y=j*171+85*(i%2);f(x,y,39,'#ede5cc',10);d(x,y,12,12,'#ece5cb');for(let s of [-1,1]){d(x+s*18,y-41,8,24,'#eee2c4',s*.7);d(x+s*34,y+29,7,21,'#e8debf',s*.8)}d(x,y-52,7,24,'#eae1c4')}})
+let carpet=texture('#855534',(a,d,f)=>{for(let i=0;i<3;i++)for(let j=0;j<3;j++){let x=i*256,y=j*256;for(let [r,c,n] of [[154,'#54331f',16],[131,'#b38553',12],[111,'#ebcf9f',16],[87,'#b3885c',12],[65,'#80512e',12],[46,'#b79267',8],[34,'#f4dfbd',12],[22,'#775035',8]])f(x,y,r,c,n);for(let t=0;t<16;t++){let u=t*pi/8;f(x+98*Math.cos(u),y+98*Math.sin(u),13,'#865b3b',6)}f(x+128,y+128,71,'#ad8056',12);f(x+128,y+128,51,'#674227',12);f(x+128,y+128,27,'#dfbb8a',8)}},80)
 frame(11.6,15.6,pi)
-floor(1.9,2.3,3.8,4.6,rug);wall(0,0,3.8,0,null,'#dacdbd');wall(0,0,4.6,1,null,'#dacdbd');wall(3.8,0,4.6,1,null,'#dacdbd');lamp(1.9,2.3)
+floor(1.9,2.3,3.8,4.6,carpet);wall(0,0,3.8,0,paper,white);wall(0,0,4.6,1,paper,white);wall(3.8,0,4.6,1,paper,white);lamp(1.9,2.3)
 for(let i=0;i<24;i++)for(let j=0;j<3;j++)E(1.9+(.24-.05*j)*Math.sin(i*.262),2.23-.048*j,2.3+(.24-.05*j)*Math.cos(i*.262),.047,.087,.047,'#f8e3bb')
 
 
@@ -127,7 +130,53 @@ for(let i of [-1,1])part(i*(w/2-.1),.55,0,.2,.57,1,c);part(w*.29,.79,-.13,.47,.4
 windowAt(1.1,0,1.15,'#53566a');windowAt(2.7,0,1.15,'#53566a');sofa(1.9,.91,3.16,0,'#49323a')
 base(.78,2,.8,.87);soft(.78,.43,2,.78,.19,.76,'#ac8267');soft(.78,.76,1.68,.78,.84,.17,'#977359');legs(.78,2,.77,.45,.8,wood)
 for(let i of [.43,1.13]){B(i,.64,2,.07,.07,.84,wood);B(i,.35,2.32,.07,.65,.07,wood)}
-table(3.4,1.97,.5,.78,.65,white);table(3.44,3.39,.51,1.24,.68);B(3.49,1.17,3.39,.08,.83,1.26,black);B(3.44,1.17,3.39,.025,.76,1.18,'#1c2433');B(3.46,.73,3.39,.3,.055,.55,black);pic(.1,1.61,2.78,.8,.67,pi/2)
+table(3.4,1.97,.5,.78,.65,white);pic(.1,1.61,2.78,.8,.67,pi/2)
+frame()
+let walnut='#a46940',dark='#512e21',edgeWood='#c68955',screen='#10121b'
+for(let [x,w,y,h] of [[8.455,1.31,1.32,2.64],[10.865,1.47,1.32,2.64],[9.62,1.02,2.39,.5]])B(x,y,11.059,w,h,.01,white,paper,0,.86)
+for(let x of [9.11,10.13])B(x,1.07,11.077,.075,2.14,.042,white)
+B(9.62,2.14,11.078,1.1,.076,.043,white)
+function speaker(x,z){
+ base(x,z,.238,.246);B(x,.198,z,.238,.396,.246,walnut)
+ for(let [y,r] of [[.136,.179],[.319,.066]]){E(x,y,z+.124,r,r,.025,steel);E(x,y,z+.134,r*.9,r*.9,.03,screen);E(x,y,z+.15,r*.42,r*.42,.018,black)}
+}
+let tv=8.467
+base(tv,11.307,1.196,.45)
+B(tv,.38,11.105,1.19,.71,.033,dark)
+for(let x of [7.887,9.047])B(x,.387,11.313,.035,.735,.443,walnut)
+for(let y of [.062,.43,.572,.727]){B(tv,y,11.31,1.2,.033,.46,walnut);B(tv,y,11.542,1.2,.014,.007,edgeWood)}
+speaker(8.035,11.367);speaker(10.326,11.35)
+B(8.805,.25,11.334,.38,.338,.32,black);B(8.803,.39,11.498,.325,.014,.011,steel)
+for(let [x,y,w,c] of [[8.36,.151,.14,steel],[8.735,.493,.5,black],[8.275,.637,.31,white],[8.767,.638,.401,screen],[8.137,.49,.26,black]]){
+ B(x,y,11.365,w,.088,.28,c);B(x,y,11.51,w*.74,.042,.01,screen);for(let j=0;j<3;j++)B(x-w*.27+.012*j,y,11.518,.007,.012,.003,'#ff3457','lit')}
+E(tv,.756,11.32,.48,.027,.24,screen);B(tv,.8,11.3,.112,.1,.074,black)
+B(tv,1.177,11.308,1.15,.676,.05,screen);B(tv,1.177,11.336,1.122,.647,.009,'#1b202c');B(tv,.845,11.343,.033,.005,.005,steel)
+soft(tv,1.525,11.305,.081,.038,.044,black);E(tv,1.525,11.329,.022,.022,.01,steel)
+B(8.168,.76,11.456,.066,.026,.156,black,null,-.33)
+for(let j=0;j<6;j++)B(8.16+j*.005,.775,11.4+j*.019,.04,.005,.008,steel,null,-.33)
+for(let j=0;j<25;j++){let t=j/24;E(8.54+.085*Math.sin(t*pi),.76-.162*t,11.425+.138*Math.sin(t*pi*.85),.008,.012,.017,white)}
+let hx=10.998
+base(hx,11.304,1.057,.46)
+B(hx,1.258,11.106,1.05,2.49,.06,'#634432')
+for(let x of [10.49,11.507])B(x,1.25,11.3,.04,2.5,.452,walnut)
+for(let y of [.05,.56,.84,1.206,1.58,1.965,2.48])B(hx,y,11.299,1.041,.035,.43,walnut)
+for(let s of [-1,1]){
+ let x=hx+s*.253
+ for(let y of [.299,2.226]){B(x,y,11.536,.497,.48,.04,walnut);B(x,y,11.558,.452,.432,.009,'#9a603b')}
+ for(let i of [-1,1]){B(x+i*.228,1.408,11.534,.046,1.145,.046,walnut);B(x,1.406+i*.546,11.534,.47,.053,.046,walnut)}
+ for(let y of [.49,1.36,2.036])E(hx+s*.039,y,11.579,.032,.053,.033,dark)
+ B(x,1.406,11.53,.413,1.044,.009,'#c5e1f9','glass')
+ for(let j=0;j<12;j++)D(x,.87+.016*j,11.343,.195+.014*Math.sin(j),.013,j%2?'#cac4ad':white)
+ for(let j=0;j<3;j++){
+ let u=x+(j-1)*.128
+ D(u,1.609,11.35,.074,.009,white);D(u,1.663,11.35,.01,.108,steel);E(u,1.765,11.35,.091,.143,.091,'#cbd5cf')
+ D(u,1.238,11.423,.109,.011,white);D(u,1.291,11.423,.085,.094,white);D(u,1.339,11.423,.075,.003,'#a79473');D(u,1.317,11.423,.086,.006,gold)
+ }}
+E(10.765,1.35,11.25,.208,.207,.168,white);D(10.765,1.449,11.25,.122,.014,white);D(10.765,1.47,11.25,.032,.033,gold)
+for(let j=0;j<4;j++)pic(10.684+.203*j,.689,11.208,.176,.209,0)
+E(hx,.584,11.395,.49,.01,.228,white)
+B(10.286,.698,11.083,.086,.086,.036,white);D(10.326,.432,11.35,.102,.075,steel)
+
 function rack(x,z,n){base(x,z,.48,n*.14);for(let j of [-1,1])D(x,.92,z+j*(n*.07-.025),.033,1.84,steel);B(x,1.84,z,.034,.035,n*.14,steel);for(let i=0;i<n;i++){let Z=z+(i-(n-1)/2)*.14,c=['#1f2940','#525661','#99453e','#222029','#558688'][i%5];D(x,1.77,Z,.018,.15,steel);soft(x,1.24,Z,.41,.98+rand()*.21,.132,c);soft(x,.2,Z,.46,.23,.14,wood)}}
 frame(11.6,-1.1,-pi/2)
 floor(5.55,2.3,3.5,4.6,oak,'#ab7961');wall(3.8,0,3.5,0,green);wall(3.8,0,4.6,1,green);wall(7.3,0,4.6,1,green);lamp(5.5,2.3);windowAt(5.48,0,1.72,'#b7d477');B(5.5,.004,2.34,2.8,.008,4,white,rug,0,1.27)
@@ -172,10 +221,10 @@ for(let x of [5.28,6.51]){B(x,1.94,6.47,.65,.77,.4,honey);B(x,1.94,6.68,.61,.74,
 for(let i=0;i<4;i++){let z=7.69+i*.59;base(4.16,z,.59,.58);B(4.16,.45,z,.59,.9,.58,honey);B(4.46,.78,z,.038,.036,.49,steel);B(4.16,.924,z,.66,.052,.59,white);B(4.06,1.87,z,.39,.81,.58,honey);B(4.27,1.6,z,.04,.04,.38,steel)}
 base(4.21,10.25,.68,.71);soft(4.21,.99,10.25,.68,1.98,.71,'#e2dfd7');B(4.55,.69,10.25,.014,.024,.66,steel)
 for(let i=0;i<10;i++)B(4.559,1.05+.68*rand(),10.0+rand()*.52,.02,.11,.086,[blue,wood,gold][i%3])
-B(4.19,1.17,8.33,.5,.42,.55,white);B(4.45,1.17,8.33,.027,.32,.46,black)
-B(4.22,.51,7.68,.58,.89,.59,white);D(4.21,1.04,7.68,.31,.19,'#8ab64d');D(4.21,1.15,7.68,.33,.035,steel)
-for(let i=0;i<5;i++){let z=8.84+i*.165;B(4.34,1.41,z,.025,.28,.028,black);E(4.34,1.26,z,.044,.13,.11,black)}
-for(let i of [-1,1]){B(5.52+i*.49,.007,8.14,.013,.012,.91,gold);B(5.52,.007,8.14+i*.45,.99,.012,.014,gold)}
+B(4.19,1.17,8.65,.5,.42,.55,white);B(4.45,1.17,8.65,.027,.32,.46,black)
+B(4.22,.47,8.01,.66,.91,.56,white);D(4.21,1.04,8.01,.31,.19,'#268d55');D(4.21,1.15,8.01,.33,.035,steel);B(4.56,.81,8.01,.023,.034,.52,steel);D(4.21,1.184,8.01,.066,.042,black);B(4.374,1.04,8.01,.019,.085,.108,black)
+for(let i=0;i<5;i++){let z=9.00+i*.165;B(4.34,1.41,z,.025,.28,.028,black);E(4.34,1.26,z,.044,.13,.11,black)}
+for(let i of [-1,1]){B(5.52+i*.49,.007,8.11,.013,.012,.91,gold);B(5.52,.007,8.11+i*.45,.99,.012,.014,gold)}
 frame()
 for(let j=0;j<6;j++){let z=6.66+j*.66;base(4.18,z,.63,.65);B(4.18,.45,z,.63,.9,.65,j==3?white:'#efcf90');B(4.18,.925,z,.68,.054,.66,white);B(4.51,.78,z,.035,.03,.44,steel)}
 B(4.19,.963,8.57,.48,.025,.68,steel);E(4.2,.975,8.57,.39,.02,.53,'#625f59');D(4,1.12,8.81,.035,.34,steel);B(4.1,1.28,8.81,.23,.04,.04,steel)
@@ -216,7 +265,7 @@ let g=new T.BufferGeometry()
 for(let [k,v] of Object.entries({position:b.pos,normal:b.nor,color:b.color,uv:b.uv}))g.setAttribute(k,new T.Float32BufferAttribute(v,k=='uv'?2:3))
 g.setIndex(b.idx)
 let mat=new T.MeshBasicMaterial({map:map.isTexture?map:null,vertexColors:true})
-if(map===shadow){mat.transparent=true;mat.depthWrite=false;mat.blending=T.MultiplyBlending}
+if(map==='glass'){mat.transparent=true;mat.opacity=.17;mat.depthWrite=false}else if(map===shadow){mat.transparent=true;mat.depthWrite=false;mat.blending=T.MultiplyBlending}
 else if(map!=='lit')mat.onBeforeCompile=s=>{
 s.vertexShader='varying vec3 P,N;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nP=position;N=normal;')
 s.fragmentShader='varying vec3 P,N;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
@@ -236,11 +285,11 @@ if(z<2.7 || (x>7. && z<6.2) || z>11.){
 vec3 W=vec3(x>7. && z<6.2?11.6:cx,1.64,z>11.?(x>7.?15.6:14.8):z<2.7?-1.9:cz)-P;
 light+=vec3(.53,.73,1.)*(.28+max(dot(normalize(N),normalize(W)),0.))/(.6+dot(W,W)*.4);
 }
-if(z>11. && x>7.)light*=vec3(.61,.66,.78);outgoingLight*=light*edge;
+if(z>11. && x>7.)light*=vec3(.99,1.,1.05);outgoingLight*=light*edge;
 #include <opaque_fragment>`)}
 S.add(new T.Mesh(g,mat))}
 batches.clear()
-let rooms=[['Гостиная',9.63,11.39,pi,'4/3'],['Спальня',7.41,4.19,1.63,'2/3'],['Детская',5.38,2.34,-.11,'1/2'],['Прихожая',5.39,3.19,pi,'2/2'],['Кухня',5.39,6.62,pi,'3/2'],['Санузел',3.72,3.56,-1.58,'2/1'],['Малая комната',5.97,11.45,-2.94,'4/2'],['Столовая',7.32,9.51,1.57,'3/3']]
+let rooms=[['Гостиная',9.63,13.75,0,'4/3'],['Спальня',7.41,4.19,1.63,'2/3'],['Детская',5.38,2.34,-.11,'1/2'],['Прихожая',5.39,3.19,pi,'2/2'],['Кухня',5.39,6.62,pi,'3/2'],['Санузел',3.72,3.56,-1.58,'2/1'],['Малая комната',5.97,11.45,-2.94,'4/2'],['Столовая',7.32,9.51,1.57,'3/3']]
 let X,Z,yaw,pitch,keys={},jx=0,jy=0,joy=null,look=null,lx,ly,step=0,active=-1
 function go(i){[,X,Z,yaw]=rooms[i];pitch=i===5?-.49:-.2;popup.close();reset()}
 rooms.forEach(([name,x,z,a,grid],i)=>{let btn=document.createElement('button');btn.textContent=name;btn.style.gridArea=grid;btn.onclick=()=>go(i);plan.append(btn)})
@@ -270,5 +319,5 @@ let i=Z<2.7?2:Z<6.2?X<4?5:X>7?1:3:Z>11?X>7?0:6:X>7?7:4
 if(active!==i){active=i;room.textContent=rooms[i][0];[...plan.children].forEach((b,j)=>b.classList.toggle('current',j===i))}
 let state=[X,Z,yaw,pitch,V.width,V.height].join();if(state===prev)return;prev=state
 C.position.set(X,1.535+.012*Math.sin(step),Z);C.rotation.set(pitch,-yaw,0,'YXZ');R.render(S,C)}
-go(3);tick(0)
+go(0);tick(0)
 </script></html>
